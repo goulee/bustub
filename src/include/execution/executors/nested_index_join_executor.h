@@ -1,15 +1,3 @@
-//===----------------------------------------------------------------------===//
-//
-//                         BusTub
-//
-// nested_index_join_executor.h
-//
-// Identification: src/include/execution/executors/nested_index_join_executor.h
-//
-// Copyright (c) 2015-19, Carnegie Mellon University Database Group
-//
-//===----------------------------------------------------------------------===//
-
 #pragma once
 
 #include <memory>
@@ -50,5 +38,9 @@ class NestIndexJoinExecutor : public AbstractExecutor {
  private:
   /** The nested index join plan node. */
   const NestedIndexJoinPlanNode *plan_;
+  std::unique_ptr<AbstractExecutor> child_executor_;
+  bool is_left_{false};
+  IndexInfo *index_info_;
+  TableInfo *table_info_;
 };
 }  // namespace bustub
